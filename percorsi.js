@@ -3,42 +3,59 @@
 function twoWays(){
  return `<div class="appGrid journeys">
  <article class="sheet stack"><div class="between"><span class="glyph mint">${icon('house',27)}</span><b>M Service</b></div>
- <h2>Ho un immobile</h2><p>Un guasto, una scadenza, il rapporto di un tecnico. Trova tutto nella scheda della casa o dell’appartamento, senza cercare fra email e messaggi.</p>
+ <h2>Gestisco immobili</h2><p>Tieni in ordine manutenzioni e guasti di casa. Se lavori per una ditta, organizza la squadra e gli interventi dei clienti.</p>
  ${splitList(['Apri un ticket con foto e segui la riparazione.','Ritrova le date e chi ha eseguito i lavori.','Conserva rapporti, manuali e garanzie.'])}
- ${link('immobile','Prova M Service','','house')}</article>
+ ${link('immobile','Guarda M Service','','house')}</article>
  <article class="sheet stack"><div class="between"><span class="glyph blue">${icon('doc',27)}</span><b>M Center</b></div>
- <h2>Ho un’impresa</h2><p>Gestisci i clienti, prepara preventivi e fatture e tieni sotto controllo incassi e spese. Puoi partire anche senza M Service.</p>
- <div class="subapp"><h3>${icon('wallet',20)} M Spese · dal telefono</h3><p>Fotografi lo scontrino o carichi un PDF. Lo ritrovi in M Center tra le spese da verificare.</p><a href="#spese" class="link">Prova a caricare una spesa</a></div>
- ${link('impresa','Prova M Center','','doc')}</article>
+ <h2>Gestisco un’impresa</h2><p>Gestisci i clienti, prepara preventivi e fatture e tieni sotto controllo incassi e spese. Puoi partire anche senza M Service.</p>
+ <div class="subapp"><h3>${icon('wallet',20)} M Spese · dal telefono</h3><p>Fotografi lo scontrino o carichi un PDF. Lo ritrovi in M Center tra le spese da verificare.</p></div>
+ ${link('impresa','Guarda M Center','','doc')}</article>
  </div>`
 }
 function demoSection(){return `<section class="mist space"><div class="wrap stack"><span class="eyebrow">App per immobili e imprese</span>${twoWays()}<a class="link" href="#insieme">Segui i lavori con una squadra? Scopri come unire le due app</a></div></section>`}
 function apps(){return `<section class="mist space"><div class="wrap stack introtext"><span class="eyebrow">Le app Mainetti</span><h1>Cosa vuoi gestire?</h1>${twoWays()}</div></section>
- <section class="dark pad"><div class="wrap split"><div class="stack"><span class="label">M Service + M Center</span><h2>Coordini anche chi esegue i lavori?</h2><p class="lead">Pianifica le uscite, assegna gli interventi ai tecnici e passa le ore alla segreteria per la fatturazione.</p>${link('insieme','Prova il percorso combinato','primary')}</div><div class="deskExample">${example('service')}</div></div></section>`}
-function ownerApp(j){
- let sel=['ticket','storia','file'].includes(arg)?arg:'ticket'
- let history=`<div class="stack"><div class="between"><h3>Ultimi interventi</h3><span class="tag sky">Esempio</span></div><ol class="progress">
- ${data.jobs.filter(x=>x.stage>=1&&x.town.toLowerCase()==='cresciano').map(t=>`<li class="now">${e(visit(t))}<p>${e(t.work||types[t.kind])}</p><a class="link" href="#clienti/${t.id}">Vedi pratica ${t.id}</a></li>`).join('')}
- <li class="past">18.11.2026 · Mainetti Solution<p>Grondaia lato giardino pulita e raccordo controllato.</p>${act('oldjob','Apri il bollettino')}</li><li class="past">16.11.2026 · Mainetti Vision<p>Ispezione della copertura con drone.</p>${act('report','Leggi il rapporto')}</li><li class="past">14.11.2026 · Segnalazione<p>Macchia di umidità in mansarda dopo la pioggia.</p></li></ol></div>`
- let docs=`<div class="cluster"><h3>Documenti dell’immobile</h3><p class="small">Apri i documenti di esempio o aggiungi un file solo per questa sessione.</p>${act('report','Rapporto di ispezione','btn line','doc')}${act('oldjob','Bollettino di lavoro','btn line','doc')}${act('photo','Foto della copertura','btn line','camera')}${uploadLocal('house','Aggiungi foto o PDF')}<div id="shelf" class="cluster">${shelf()}</div></div>`
- let tickets=`<div class="cluster"><div class="between"><h3>Ticket e richieste</h3>${link('richiesta/tetto','Nuovo ticket','compact','plus')}</div>${data.jobs.filter(t=>t.town.toLowerCase()==='cresciano').map(t=>`<a class="ticket" href="#clienti/${t.id}"><span class="tag ${t.stage>1?'ok':'warn'}">${stageClient(t)}</span><strong>${types[t.kind]} · ${t.id}</strong><p class="small">${e(t.description)}</p><span class="link">Segui la pratica</span></a>`).join('')}<a class="ticket" href="#immobile/storia"><span class="tag ok">Risolto</span><strong>Grondaia lato giardino</strong><p class="small">18.11.2026 · Mansarda</p><span class="link">Rivedi lo storico</span></a></div>`
- return pageWrap(`${head('M Service','Dalla segnalazione alla manutenzione, tutto quello che succede nel tuo immobile.','app','Le app')}<div class="sheet stack"><div class="between"><span class="mark">${icon('house')}Casa a Cresciano</span><span class="tag ok">Esempio</span></div><div><h2>È tornata la perdita dal tetto?</h2><p style="margin-top:10px">Nello storico trovi chi è intervenuto l’ultima volta. Nei file hai già il bollettino e le immagini del tetto.</p></div>
- <nav class="officeNav" aria-label="Scheda immobile">${[['ticket','Ticket'],['storia','Cronologia'],['file','File']].map(([k,t])=>`<a href="#immobile/${k}" class="${sel===k?'on':''}">${t}</a>`).join('')}</nav>${sel==='file'?docs:sel==='storia'?history:tickets}</div><div class="pad"><a href="#insieme" class="link">Gestisci anche una squadra? Unisci M Service e M Center</a></div>`)
+ <section class="dark pad"><div class="wrap split"><div class="stack"><span class="label">M Service + M Center</span><h2>Coordini anche chi esegue i lavori?</h2><p class="lead">Pianifica le uscite, assegna gli interventi ai tecnici e passa le ore alla segreteria per la fatturazione.</p>${link('insieme','Guarda le due app insieme','primary')}</div><a href="#insieme" aria-label="Apri la panoramica delle due app"><img src="ms-panoramica.jpg" alt="M Service Professionale con incarichi di esempio" style="width:100%;border-radius:14px"></a></div></section>`}
+const galleryData={
+ service:{name:'M Service',intro:'Dalla segnalazione alla visita del tecnico.',note:'Qui vedi la vista Professionale di una ditta di manutenzione. Se gestisci casa tua, il piano Base resta gratuito e puoi aggiungere i moduli che ti servono.',items:[
+ ['ms-panoramica','Panoramica','Distingui subito gli interventi urgenti da quelli già pianificati.'],
+ ['ms-elenco','Agenda','Controlla orario, indirizzo e tecnico assegnato per ogni visita.'],
+ ['ms-ticket','Ticket','Apri la segnalazione per trovare le foto, cambiare appuntamento o assegnare un tecnico.']]},
+ center:{name:'M Center',intro:'Dalla rubrica clienti alla fattura.',note:'Gestisci preventivi, fatture e spese anche senza M Service. Con M Spese puoi caricare un giustificativo dal telefono.',items:[
+ ['mc-riepilogo','Riepilogo','Vedi quanto devi ancora incassare e quali fatture sono scadute.'],
+ ['mc-clienti','Clienti','Cerca una ditta o una persona e ritrova i suoi recapiti.'],
+ ['mc-fattura','Fattura','Controlla le ore, la tariffa e il totale prima di salvare la fattura.']]},
+ both:{name:'M Service + M Center',intro:'Un intervento, dalla visita alla fattura.',note:'Lo Studio Tiglio chiede un controllo del climatizzatore. Segui il lavoro tra le due app, senza inserire due volte gli stessi dati.',items:[
+ ['ms-elenco','1. Pianifica la visita','In M Service il tecnico vede l’appuntamento di lunedì alle 8:30.'],
+ ['ms-ticket','2. Gestisci il ticket','Al termine il tecnico chiude il ticket con il bollettino da fatturare.'],
+ ['mc-fattura','3. Controlla la fattura','In M Center verifichi la bozza e decidi quando emettere la fattura.']]}
 }
-function companyApp(j){
- return pageWrap(`<div class="intro"><div class="between"><a href="#app" class="back">Le app</a><span class="tag sky">Per le imprese</span></div><div class="cluster"><h1>M Center</h1><p>Clienti, preventivi, fatture e spese, anche senza M Service.</p></div></div><div class="sheet stack" style="border-left:4px solid #b81639"><span class="caps">Apri il tuo account</span><h2>15 giorni senza carta</h2><p>Parti con un archivio vuoto. Alla fine della prova scegli se abbonarti.</p><p><strong>M Center</strong> · CHF 29 al mese o 290 all’anno<br><strong>Con M Service Professionale</strong> · CHF 49 al mese o 490 all’anno</p><p class="small">5 posti inclusi. Dal sesto, CHF 5 al mese o CHF 50 all’anno per posto.</p><div class="actions"><a class="btn" style="background:#b81639;color:white" href="https://mservice.mainettisolution.ch/identity/mcenter/register?lang=it">Prova gratis per 15 giorni</a><a href="https://gestionale.mainettisolution.ch/" class="btn line">Accedi</a></div></div><div class="sheet stack" style="margin-top:22px"><span class="caps">Demo · solo dati fittizi, nessun invio</span><h2>Una fattura pronta da presentare.</h2><p>Apri la lettera e la fattura oppure cambia ore, prezzi e trasferte in una bozza. Nessun documento viene emesso.</p><div class="shade between"><div><strong>Anna Esempio</strong><p class="small">Manutenzione · Cresciano</p></div><b>CHF 205.00</b></div><div class="actions">${link('fattura/esempio','Vedi lettera e fattura','','doc')}${act('closedJob','Modifica una bozza','btn line')}</div>
- <div class="subapp cluster"><div class="mark">${icon('wallet')}M Spese · complemento per il telefono</div><h3>Lo scontrino è ancora in tasca?</h3><p>Scatta una foto o carica il PDF dal telefono. In M Center lo ritrovi tra le spese da verificare, senza aggiungerlo alla fattura del cliente.</p><div class="actions">${link('spese/'+j.id,'Carica una spesa','line compact','camera')}<a class="link" href="#center/${j.id}/spese">Controlla le spese</a></div></div></div>
- <div class="pad stack"><h3>Devi anche organizzare il personale?</h3><p>Abbina M Service per passare dalla pianificazione della squadra al bollettino di lavoro.</p>${link('insieme','Scopri come lavorano insieme','line')}</div>`)
+function showcase(kind){
+ const g=galleryData[kind],ms=kind==='service',both=kind==='both';
+ const url=ms?'https://mservice.mainettisolution.ch/':'https://mservice.mainettisolution.ch/identity/mcenter/register?lang=it';
+ const pricing=ms?'Base gratuita per privati. Professionale per ditte: CHF 29 al mese o 290 all’anno.':both?'Pacchetto completo: CHF 49 al mese o 490 all’anno.':'M Center: CHF 29 al mese o 290 all’anno. Con M Service Professionale: CHF 49 al mese o 490 all’anno.';
+ const guide=ms?'Scegli “Registrati”, poi indica se gestisci un immobile o una ditta.':both?'Seleziona “M Center + M Service” nel modulo.':'Scegli il piano e conferma la tua email.';
+ return '<section class="wrap preview-page '+kind+'"><a class="back" href="#app">Le app</a><header class="pv-head"><div><h1>'+g.name+'</h1><h2>'+g.intro+'</h2></div><p>'+g.note+'</p></header><div class="pv-caption">Schermate reali con dati di esempio. Seleziona un’immagine per ingrandirla.</div><div class="pv-grid">'+g.items.map(([file,heading,desc],i)=>'<button type="button" class="pv-card" data-gallery="'+kind+'" data-index="'+i+'" aria-haspopup="dialog" aria-label="Ingrandisci: '+heading+'"><span class="pv-img"><img src="'+file+'.jpg" alt="'+heading+' di '+g.name+'"><span aria-hidden="true">↗</span></span><strong>'+heading+'</strong><span class="pv-desc">'+desc+'</span></button>').join('')+'</div><div class="pv-cta"><div><h2>15 giorni senza carta</h2><p>'+pricing+'</p><p class="small">Per le ditte: 5 posti inclusi. Dal sesto, CHF 5 al mese o CHF 50 all’anno per posto.</p></div><div><a class="btn" href="'+url+'">Prova gratis per 15 giorni</a><p class="small">'+guide+'</p><a class="link" href="'+(ms?url:'https://gestionale.mainettisolution.ch/')+'">Hai già un account? Accedi</a></div></div><div class="pv-switch">'+(both?'<a href="#immobile">M Service</a><a href="#impresa">M Center</a>':'<a href="#insieme">Scopri le due app insieme</a><a href="#'+(ms?'impresa':'immobile')+'">Guarda '+(ms?'M Center':'M Service')+'</a>')+'</div></section>'
 }
-function teamApp(j){
- const assigned=j.technician||'Da assegnare'
- return pageWrap(`${head('M Service + M Center','Dalla richiesta sull’immobile alla fattura, con un compito diverso per ciascun ruolo.','app','Le app')}
- <div class="stack"><div class="sheet stack"><div class="between"><span class="tag warn">${j.id} · ${stages[j.stage]}</span><b>${e(j.town)}</b></div><h2>${types[j.kind]}</h2><p>${e(j.description)}</p>
- <div class="cluster rule"><span class="caps">Titolare · M Service</span><h3>Assegna il lavoro</h3>${j.stage<2?select('tech','Tecnico di esempio',{'':'Da assegnare','Luca':'Luca','Sara':'Sara'},j.technician||''):`<b>${e(j.technician||'Intervento concluso')}</b>`}<div class="actions">${link('service/'+j.id,j.stage?'Vedi intervento':'Pianifica la visita','compact','cal')}${link('calendario','Disponibilità','compact line')}</div></div>
- <div class="cluster rule"><span class="caps">Tecnico · M Service</span><h3 id="techLabel">${e(assigned)}</h3><p>${visit(j)?e(visit(j)):'Visita da concordare'}. Il tecnico vede il lavoro assegnato e annota ore e trasferte. Non gli servono i dati contabili.</p>${link('service/'+j.id,j.stage>1?'Consulta il bollettino':'Apri intervento','line compact')}</div>
- <div class="cluster rule"><span class="caps">Segreteria · M Center</span><h3>${j.stage<2?'In attesa del bollettino':'Controlla la bozza'}</h3><p>La segreteria riprende le ore registrate, il titolare controlla gli importi. Il cliente vede solo i documenti condivisi.</p>${link('center/'+j.id,'Apri M Center','line compact')}</div></div>
- ${callout('Ruoli e pianificazione sono simulati per mostrare il percorso. Nessuna assegnazione o notifica reale.')}</div>`)
+function ownerApp(){return showcase('service')}
+function companyApp(){return showcase('center')}
+function teamApp(){return showcase('both')}
+function openGallery(kind,i){
+ const g=galleryData[kind];if(!g?.items||!g.items[i])return
+ const [file,heading,desc]=g.items[i];
+ const dlg=document.getElementById('panel');
+ dlg.classList.add('pv-dialog');
+ dlg.innerHTML='<div class="hd"><h2 id="panel-title">'+heading+'</h2><button type="button" class="close" aria-label="Chiudi" data-dismiss-pv>'+icon('x')+'</button></div><div class="pv-window"><img src="'+file+'.jpg" alt="'+heading+' di '+g.name+'"></div><div class="pv-controls"><button type="button" aria-label="Precedente" data-prev-pv>‹</button><button type="button" data-zoom-pv aria-pressed="false">Ingrandisci</button><span>'+(i+1)+' / 3</span><button type="button" aria-label="Successiva" data-next-pv>›</button></div><p class="small">'+desc+'</p>';
+ const move=delta=>{openGallery(kind,(i+delta+3)%3);dlg.querySelector(delta===1?'[data-next-pv]':'[data-prev-pv]').focus()};
+ dlg.querySelector('[data-dismiss-pv]').onclick=()=>dlg.close();
+ dlg.querySelector('[data-prev-pv]').onclick=()=>move(-1);dlg.querySelector('[data-next-pv]').onclick=()=>move(1);
+ const zoom=dlg.querySelector('[data-zoom-pv]'),frame=dlg.querySelector('.pv-window');
+ zoom.onclick=()=>{const big=frame.classList.toggle('expanded');zoom.textContent=big?'Riduci':'Ingrandisci';zoom.setAttribute('aria-pressed',String(big));frame.scrollLeft=frame.scrollTop=0};
+ frame.querySelector('img').onclick=()=>zoom.click();
+ dlg.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}};
+ if(!dlg.open){dlg.addEventListener('close',()=>{dlg.classList.remove('pv-dialog');dlg.onkeydown=null},{once:true});dlg.showModal()}
+ dlg.scrollTop=0;
 }
+document.addEventListener('click',ev=>{const b=ev.target.closest('button[data-gallery]');if(b)openGallery(b.dataset.gallery,Number(b.dataset.index))});
 const localDocs=new Map()
 function uploadLocal(mode,label){return `<div><label class="upload">${icon('plus')}${label}<input type="file" data-file="${mode}" accept="${mode==='house'?'image/jpeg,image/webp,image/png,':''}application/pdf"></label><small>Max 12 MB. Solo in questa scheda fino alla ricarica.</small></div>`}
 function fileBtn(k){const item=localDocs.get(k);return item?`<div class="between"><a class="link filename" rel="noopener" target="_blank" href="${item.url}">${icon('doc')}${e(item.name)}</a>${item.type==='house'?act('delDoc:'+k,'Rimuovi'):''}</div>`:''}

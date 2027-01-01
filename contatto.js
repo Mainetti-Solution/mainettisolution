@@ -25,15 +25,9 @@ function contacts(){
  return `<section class="wrap space stack introtext"><div class="eyebrow">Cresciano · Ticino</div><h1>Parliamone.</h1><p class="lead">Da dove cominciamo? Scegli a chi scrivere o mandaci una foto su WhatsApp.</p><div class="pair">${[false,true].map(v=>`<div class="sheet stack">${brand(v)}<h3>${v?'Ispezioni aeree e termografia':'Guasti e manutenzione'}</h3><a class="link filename" href="mailto:${v?mailboxes.vision:mailboxes.home}">${v?mailboxes.vision:mailboxes.home}</a>${link(v?'scrivi/vision':'scrivi/stabile',v?'Richiedi un’ispezione':'Segnala un guasto',v?'':'primary')}</div>`).join('')}</div><div class="between shade"><div><b>+41 78 662 25 88</b><p class="small">Per località, foto e informazioni sull’intervento.</p></div><a class="btn" href="https://wa.me/41786622588" rel="noopener noreferrer" target="_blank">Apri WhatsApp</a></div><p class="small">Mainetti Solution · Via Cantonale 90 · 6705 Cresciano TI</p></section>`
 }
 function accessChoice(){
- return pageWrap(`${head('Area clienti','',visionHost?'vision':'home',visionHost?agency.vision:agency.home).replace(/<span class="tag sky">.*?<\/span>/,'')}<section class="sheet stack"><h2>Hai già un accesso?</h2><p>Usa il collegamento ricevuto con il tuo invito oppure apri il servizio abilitato. Alcuni accessi richiedono un’autorizzazione.</p><div class="actions"><a class="btn" href="https://mservice.mainettisolution.ch/">M Service</a><a class="btn line" href="https://gestionale.mainettisolution.ch/">M Center</a></div><div class="rule cluster"><h3>Non hai un account?</h3><p>Per chiedere un intervento non serve registrarsi.</p>${link('scrivi/'+(visionHost?'vision':'stabile'),'Contattaci','primary')}</div></section><div class="pad"><p>Vuoi solo vedere come funziona?</p><a class="link" href="#clienti">Apri la simulazione cliente</a></div>`)
+ return pageWrap(`${head('Area clienti','',visionHost?'vision':'home',visionHost?agency.vision:agency.home).replace(/<span class="tag sky">.*?<\/span>/,'')}<section class="sheet stack"><h2>Hai già un accesso?</h2><p>Usa il collegamento ricevuto con il tuo invito oppure apri il servizio abilitato. Alcuni accessi richiedono un’autorizzazione.</p><div class="actions"><a class="btn" href="https://mservice.mainettisolution.ch/">M Service</a><a class="btn line" href="https://gestionale.mainettisolution.ch/">M Center</a></div><div class="rule cluster"><h3>Non hai un account?</h3><p>Per chiedere un intervento non serve registrarsi.</p>${link('scrivi/'+(visionHost?'vision':'stabile'),'Contattaci','primary')}</div></section><div class="pad"><p>Vuoi solo vedere come funziona?</p><a class="link" href="#app">Guarda le schermate delle app</a></div>`)
 }
 function webRouting(){
- const test=['app','immobile','impresa','insieme','calendario','richiesta','service','center','spese','clienti','ricevuta','fattura'].includes(page)
- if(test&&page!=='impresa'){
- let b=document.createElement('div')
- b.className='demo-banner';b.innerHTML='<div class="wrap between"><span>Demo · usa dati fittizi. Nessun invio.</span><a href="#contatti">Contatti reali</a></div>'
- $('#contenuto').prepend(b)
- }
  document.querySelectorAll('a[href^="#"]').forEach(a=>{
   let route=a.getAttribute('href').slice(1)
   if(visionHost&&['home','home/servizi'].includes(route))a.href=linksWeb.home+(route==='home'?'':'#home/servizi')
