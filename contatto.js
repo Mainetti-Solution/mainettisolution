@@ -29,7 +29,7 @@ function accessChoice(){
 }
 function webRouting(){
  const test=['app','immobile','impresa','insieme','calendario','richiesta','service','center','spese','clienti','ricevuta','fattura'].includes(page)
- if(test){
+ if(test&&page!=='impresa'){
  let b=document.createElement('div')
  b.className='demo-banner';b.innerHTML='<div class="wrap between"><span>Demo · usa dati fittizi. Nessun invio.</span><a href="#contatti">Contatti reali</a></div>'
  $('#contenuto').prepend(b)
