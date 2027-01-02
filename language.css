@@ -1,0 +1,36 @@
+#top .util{gap:14px}
+#top .util>.btn,#top .menu a{white-space:nowrap}
+.site-language{display:inline-flex;align-items:center;justify-content:center;gap:4px;position:relative;isolation:isolate;min-height:44px;min-width:58px;padding:0 6px;font-size:.9rem;letter-spacing:.025em;font-weight:800;border-radius:10px;color:#173349;flex:none;cursor:pointer}
+.site-language:hover{background:#f1f5f7}
+.site-language:focus-within{outline:3px solid #21679d;outline-offset:1px}
+.site-language select[data-locale]{position:absolute;inset:0;width:100%;height:100%;font-size:1rem;padding:0;margin:0;opacity:0;cursor:pointer}
+:is(.btn,.link,.textbtn){text-wrap:pretty}
+:is(main,footer,dialog) :is(h1,h2,h3,summary,.btn,p,.textbtn,a,small,.tag,.pv-desc,dd,dt,.mark,span){overflow-wrap:anywhere;hyphens:auto}
+:is(.sheet,.path,.grid,.cluster,.pair,.formgrid,.brand,.pv-card,.stack,.actions,.btn,.link,.between,.intro,.pv-grid,.pv-cta,.officeNav,.row,.proof){min-width:0}
+.btn,.textbtn{max-width:100%}
+.hero h1,.vtop h1{text-wrap:balance}
+body :is(.path .under,.path p,.btn.line,a.btn,.intro h1,.stack>h1,.pv-head h2){min-width:0}
+html[lang=de] .hero h1{font-size:clamp(2.25rem,5vw,4.65rem)}
+@media (min-width:921px) and (max-width:1170px){
+ #top .wrap{gap:10px;width:94%}#top .menu{gap:14px;font-size:.88rem}#top .menu a{font-size:inherit}
+ #top .util{gap:5px}#top .util>.btn{font-size:.86rem;padding:12px}
+}
+@media(max-width:920px){#top .util{gap:8px}.pv-switch,.officeNav,.demoTabs,.docTools{flex-wrap:wrap}}
+@media(max-width:680px){
+ #top .util{gap:4px}.site-language{min-width:46px;padding:0 3px;font-size:.79rem;gap:1px}
+ #top .util>.btn{font-size:.78rem;padding-inline:10px}#top .util>.btn svg{display:none}
+ .path:not(.packs .path){grid-template-columns:46px minmax(0,1fr)}
+ .hero .actions{row-gap:.6rem}.hero .actions .btn{padding-inline:14px}
+ html[lang=de] .hero h1{font-size:clamp(1.9rem,8.2vw,3.35rem)}
+ .officeNav,.demoTabs,.docTools,.shade,.packTabs{flex-wrap:wrap}
+ .officeNav a{min-width:0}
+}
+@media(max-width:385px){
+ #top .wrap{width:95%;gap:3px}#top .brand{font-size:.82rem;gap:5px}
+ #top .brand span{font-size:.65rem}#top .brand img{width:34px;height:34px}
+ #top .util>.btn{padding-inline:8px;font-size:.74rem}#top .hamb{width:31px}
+}
+@media(max-width:338px){#top .brand img{width:30px;height:30px}#top .brand{font-size:.75rem}#top .brand span{font-size:.61rem}#top .util{gap:1px}#top .util>.btn{padding-inline:6px}}
+html[lang=fr] #top .btn{font-variant-ligatures:normal}
+@media (min-width:921px) and (max-width:1010px){#top .wrap{gap:7px;width:96%}#top .menu{gap:12px;font-size:.85rem}#top .util{gap:3px}}
+@media (max-width:480px){.btn,.link,.textbtn{hyphens:none}.pv-head p{font-size:.98rem}.heroText>.actions{gap:12px}}
